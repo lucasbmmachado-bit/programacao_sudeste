@@ -261,3 +261,67 @@ function gerarResumo() {
 document.addEventListener('DOMContentLoaded', () => {
   renderizarAtividades();
 });
+
+// 1. Chave para identificar os dados salvos no navegador do usuário
+const CHAVE_STORAGE = 'meu_roteiro_congresso_mfc';
+
+// 2. Função para SALVAR os IDs selecionados no localStorage
+function salvarSelecao() {
+  // Pega todas as checkboxes marcadas na tela
+  const checkboxesMarcadas = document.querySelectorAll('input[type="checkbox"]:checked');
+  
+  // Extrai apenas os valores/IDs de cada uma
+  const idsSelecionados = Array.from(checkboxesMarcadas).map(cb => cb.value);
+  
+  // Salva no localStorage convertendo a lista em texto (JSON)
+  localStorage.setItem(CHAVE_STORAGE, JSON.stringify(idsSelecionados));
+}
+
+// 3. Função para CARREGAR os itens salvos quando a página abre
+function carregarSelecaoSalva() {
+  const dadosSalvos = localStorage.getItem(CHAVE_STORAGE);
+  
+  if (!dadosSalvos) return; // Se não houver nada salvo, não faz nada
+
+  const idsSelecionados = JSON.parse(dadosSalvos);
+
+  // Marca no HTML todas as checkboxes que correspondem aos IDs salvos
+  idsSelecionados.forEach(id => {
+    const checkbox = document.querySelector(`input[type="checkbox"][value="${id}"]`);
+    if (checkbox) {
+      checkbox.checked = true;
+    }
+  });
+
+  // Atualiza a visualização do roteiro final/filtrado
+  if (typeof renderizarRoteiro === 'function') {
+    renderizarAtividades();
+  }
+}
+
+// 4. Conectar os eventos de clique às checkboxes
+document.addEventListener('DOMContentLoaded', () => {
+  // Carrega as seleções passadas assim que o site carrega
+  carregarSelecaoSalva();
+
+  // Ouve mudanças em qualquer checkbox para salvar automaticamente
+  document.addEventListener('change', (event) => {
+    if (event.target.type === 'checkbox') {
+      salvarSelecao();
+    }
+  });
+});
+
+// Função para resetar tudo se o usuário quiser
+function limparRoteiro() {
+  localStorage.removeItem(CHAVE_STORAGE);
+  
+  // Desmarca todas as caixas na tela
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(cb => cb.checked = false);
+  
+  // Atualiza a tela
+  if (typeof renderizarRoteiro === 'function') {
+    renderizarAtividades();
+  }
+}
