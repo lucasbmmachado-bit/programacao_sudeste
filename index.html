@@ -1,31 +1,49 @@
+HTML
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Roteiro de Viagem</title>
+  <title>2º Congresso Sudeste de MFC - Meu Roteiro</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>Monte Seu Dia</h1>
-    <p>Selecione as atividades que deseja fazer:</p>
+    <header>
+      <h1>🩺 2º Congresso Sudeste de MFC</h1>
+      <p>Monte o seu itinerário personalizado salvando as atividades desejadas</p>
+    </header>
 
-    <!-- Lista de Opções -->
-    <div id="lista-atividades">
-      <label><input type="checkbox" value="Café da manhã na cafeteria X"> 🍳 Café da manhã local</label>
-      <label><input type="checkbox" value="Visita ao Museu Principal"> 🏛️ Visitar o Museu</label>
-      <label><input type="checkbox" value="Caminhada no Parque"> 🌳 Caminhada no Parque</label>
-      <label><input type="checkbox" value="Almoço de comidas típicas"> 🍝 Almoço típico</label>
-      <label><input type="checkbox" value="Pôr do sol no Mirante"> 🌅 Pôr do sol no Mirante</label>
+    <!-- Campo de Busca -->
+    <div class="busca-container">
+      <input type="text" id="campo-busca" placeholder="🔍 Buscar por título, tema, sala ou palestrante..." oninput="buscarAtividade(this.value)">
     </div>
 
-    <button onclick="gerarRoteiro()">Gerar Meu Roteiro</button>
+    <!-- Filtros de Dias -->
+    <div class="filtros-dias">
+      <button class="btn-dia active" onclick="filtrarDia('todos', this)">Todos os Dias</button>
+      <button class="btn-dia" onclick="filtrarDia(1, this)">23/07 (Qui)</button>
+      <button class="btn-dia" onclick="filtrarDia(2, this)">24/07 (Sex)</button>
+      <button class="btn-dia" onclick="filtrarDia(3, this)">25/07 (Sáb)</button>
+      <button class="btn-dia" onclick="filtrarDia(4, this)">26/07 (Dom)</button>
+    </div>
 
-    <!-- Resultado -->
+    <!-- Lista de Atividades -->
+    <div id="lista-atividades"></div>
+
+    <!-- Barra Fixa / Botão de Ação -->
+    <div class="bar-acoes">
+      <button class="btn-gerar" onclick="gerarResumo()">
+        📋 Ver Roteiro Selecionado (<span id="qtd-selecionados">0</span>)
+      </button>
+    </div>
+
+    <!-- Resultado / Roteiro Gerado -->
     <div id="resultado" class="escondido">
-      <h2>Seu Roteiro Selecionado:</h2>
-      <ul id="itens-selecionados"></ul>
+      <h2>✨ Meu Roteiro do Congresso</h2>
+      <div id="itens-selecionados"></div>
     </div>
   </div>
 
