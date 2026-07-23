@@ -1,4 +1,3 @@
-//Banco de dados completo extraído da planilha oficial do Congresso
 const programacao = [
   { "id": 1, "diaId": 1, "dataLabel": "23/07 (Qui)", "horario": "12:00-18:30", "titulo": "Credenciamento", "local": "Geral / A definir", "categoria": "Evento Geral", "palestrantes": "" },
   { "id": 2, "diaId": 1, "dataLabel": "23/07 (Qui)", "horario": "14:00-18:30", "titulo": "Oficina 1: Jogo \"No lugar dela\" - Violência doméstica de gênero na APS", "local": "Auditorio IMS (6 Andar 6012E)", "categoria": "Oficina", "palestrantes": "Luciana Vitorino de Araujo" },
