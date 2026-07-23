@@ -1,48 +1,191 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f7f6;
-  padding: 20px;
-  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  padding: 16px;
+  padding-bottom: 90px;
 }
 
 .container {
-  max-width: 500px;
+  max-width: 720px;
   margin: 0 auto;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
-#lista-atividades label {
-  display: block;
-  padding: 10px;
-  margin: 8px 0;
-  background: #f9f9f9;
-  border-radius: 6px;
-  cursor: pointer;
-  border: 1px solid #eee;
+header {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-#lista-atividades label:hover {
-  background: #eef5ff;
+header h1 {
+  font-size: 1.4rem;
+  color: #0f172a;
 }
 
-button {
+header p {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.busca-container {
+  margin-bottom: 16px;
+}
+
+#campo-busca {
   width: 100%;
-  padding: 12px;
-  background-color: #007bff;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+#campo-busca:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.filtros-dias {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.btn-dia {
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #475569;
+}
+
+.btn-dia.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.card-atividade {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.card-atividade.selecionada {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.checkbox-container {
+  padding-top: 2px;
+}
+
+.checkbox-container input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.info-atividade {
+  flex: 1;
+}
+
+.header-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.badge-dia {
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.horario {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.categoria-tag {
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+
+.titulo {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.detalhes, .palestrantes {
+  font-size: 0.83rem;
+  color: #475569;
+  margin-top: 3px;
+}
+
+.bar-acoes {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 12px 16px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+}
+
+.btn-gerar {
+  width: 100%;
+  max-width: 720px;
+  padding: 14px;
+  background: #10b981;
   color: white;
   border: none;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 10px;
+  font-size: 0.98rem;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 15px;
 }
 
-button:hover {
-  background-color: #0056b3;
+.btn-gerar:hover {
+  background: #059669;
 }
 
 .escondido {
@@ -50,7 +193,43 @@ button:hover {
 }
 
 #resultado {
-  margin-top: 25px;
-  border-top: 2px dashed #ccc;
-  padding-top: 15px;
+  margin-top: 28px;
+  border-top: 2px dashed #cbd5e1;
+  padding-top: 20px;
+}
+
+#resultado h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.item-resumo {
+  background: #ecfdf5;
+  border-left: 4px solid #10b981;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 0 8px 8px 0;
+}
+
+.resumo-header {
+  font-size: 0.85rem;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.resumo-body h4 {
+  font-size: 0.95rem;
+  color: #064e3b;
+  margin-bottom: 4px;
+}
+
+.resumo-body p, .resumo-body small {
+  font-size: 0.82rem;
+  color: #047857;
+}
+
+.sem-resultados {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 0;
 }
