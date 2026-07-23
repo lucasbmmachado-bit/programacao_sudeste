@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Roteiro de Viagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Monte Seu Dia</h1>
+    <p>Selecione as atividades que deseja fazer:</p>
+
+    <!-- Lista de Opções -->
+    <div id="lista-atividades">
+      <label><input type="checkbox" value="Café da manhã na cafeteria X"> 🍳 Café da manhã local</label>
+      <label><input type="checkbox" value="Visita ao Museu Principal"> 🏛️ Visitar o Museu</label>
+      <label><input type="checkbox" value="Caminhada no Parque"> 🌳 Caminhada no Parque</label>
+      <label><input type="checkbox" value="Almoço de comidas típicas"> 🍝 Almoço típico</label>
+      <label><input type="checkbox" value="Pôr do sol no Mirante"> 🌅 Pôr do sol no Mirante</label>
+    </div>
+
+    <button onclick="gerarRoteiro()">Gerar Meu Roteiro</button>
+
+    <!-- Resultado -->
+    <div id="resultado" class="escondido">
+      <h2>Seu Roteiro Selecionado:</h2>
+      <ul id="itens-selecionados"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
