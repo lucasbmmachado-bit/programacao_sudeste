@@ -1,4 +1,4 @@
-const programacaoSabadoDom = [
+const programacao = [
   {
     "id": 1,
     "diaId": 3,
